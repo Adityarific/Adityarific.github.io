@@ -1,3 +1,5 @@
+import { GOOGLE_BADGE_ROWS, GOOGLE_PROFILE_ID } from './googleBadges'
+
 import type { ThumbKey } from '@/components/ui/Thumbs'
 
 export const NAV = [
@@ -135,9 +137,10 @@ export const ABOUT_PARAGRAPHS = [
 
 /* ---------------- Wall of Fame ----------------
  * url:   the public "verify" / credential link (leave '' to show no link)
- * image: optional picture in public/images/badges/ (e.g. '/images/badges/aws.png')
+ * image: optional picture: a full https:// address, or a file in public/images/badges/ (e.g. '/images/badges/aws.png')
+ * date:  optional, shown as the tile's tooltip
  */
-export type Fame = { title: string; issuer?: string; url: string; image?: string }
+export type Fame = { title: string; issuer?: string; url: string; image?: string; date?: string }
 
 export const CERTIFICATES: Fame[] = [
   { title: 'Model Context Protocol: Advanced Topics', issuer: 'Anthropic', url: '' },
@@ -145,13 +148,24 @@ export const CERTIFICATES: Fame[] = [
   { title: 'Generative AI with Large Language Models', issuer: 'DeepLearning.AI', url: '' },
 ]
 
-/** Public Google Skills (Cloud Skills Boost) profile: every badge is listed there. */
-export const GOOGLE_PROFILE = ''
+/** Public Google Skills profile: every badge is listed there. Badge rows live in googleBadges.ts. */
+export const GOOGLE_PROFILE = `https://www.skills.google/public_profiles/${GOOGLE_PROFILE_ID}`
 
-/** Individual Google skill badges. Add one entry per badge you want shown as a tile. */
-export const GOOGLE_BADGES: Fame[] = []
+export const GOOGLE_BADGES: Fame[] = GOOGLE_BADGE_ROWS.map(([id, title, img, date]) => ({
+  title,
+  date,
+  url: `${GOOGLE_PROFILE}/badges/${id}`,
+  image: `https://cdn.qwiklabs.com/${img}`,
+}))
 
-export const LEETCODE_USER = 'aditya250406'
-export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USER}`
+export const LEETCODE_USER = 'Aditya250406'
+export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USER}/`
+
+export const LEETCODE_BADGES: Fame[] = [
+  { title: 'Knight', image: 'https://leetcode.com/static/images/badges/knight.png', url: LEETCODE_URL },
+  { title: '200 Days Badge 2026', image: 'https://assets.leetcode.com/static_assets/others/200_1080_1080.png', url: LEETCODE_URL },
+  { title: '100 Days Badge 2026', image: 'https://assets.leetcode.com/static_assets/others/100_1080_1080.png', url: LEETCODE_URL },
+  { title: '50 Days Badge 2026', image: 'https://assets.leetcode.com/static_assets/others/50_1080_1080.png', url: LEETCODE_URL },
+]
 
 export const EMAIL = 'adityagupta250406@gmail.com'

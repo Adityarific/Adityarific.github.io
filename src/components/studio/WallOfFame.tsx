@@ -1,10 +1,11 @@
 'use client'
 import type { RefObject } from 'react'
 import type { BadgeKind } from './BadgeWindow'
+import { GOOGLE_BADGES } from '@/lib/data'
 
 const CATS: { k: BadgeKind; n: string; t: string; s: string }[] = [
   { k: 'cert', n: '01', t: 'Certificates', s: 'Anthropic · AWS · DeepLearning.AI' },
-  { k: 'google', n: '02', t: 'Google Badges', s: 'Skill badges and Arcade top-tier reward' },
+  { k: 'google', n: '02', t: 'Google Badges', s: `${GOOGLE_BADGES.length} skill badges · Arcade top-tier reward` },
   { k: 'leet', n: '03', t: 'LeetCode', s: '400+ problems solved' },
 ]
 

@@ -1,10 +1,13 @@
 'use client'
-import { CERTIFICATES, GOOGLE_BADGES, GOOGLE_PROFILE, LEETCODE_URL, LEETCODE_USER, type Fame } from '@/lib/data'
+import { CERTIFICATES, GOOGLE_BADGES, GOOGLE_PROFILE, LEETCODE_BADGES, LEETCODE_URL, LEETCODE_USER, type Fame } from '@/lib/data'
 import { asset } from '@/lib/asset'
 import { cn } from '@/lib/cn'
 
 export type BadgeKind = 'cert' | 'google' | 'leet'
 const TITLES: Record<BadgeKind, string> = { cert: 'Certificates', google: 'Google Skill Badges', leet: 'LeetCode' }
+
+/** Remote badge images are used as-is; local ones get the GitHub Pages base path. */
+const src = (p: string) => (p.startsWith('http') ? p : asset(p))
 
 const Row = ({ children, dim }: { children: React.ReactNode; dim?: boolean }) => (
   <div className={cn('col-span-full flex items-center justify-between gap-[14px] rounded-xl border border-white/10 bg-[#17181d] px-[18px] py-4 text-sm', dim && 'text-[13px] opacity-65')}>{children}</div>
@@ -17,7 +20,7 @@ const Ext = ({ href, children }: { href: string; children: React.ReactNode }) =>
 const FameRow = ({ f, tag }: { f: Fame; tag: string }) => (
   <Row>
     <div className="flex items-center gap-3">
-      {f.image && <img src={asset(f.image)} alt="" className="h-11 w-11 rounded-lg object-contain" />}
+      {f.image && <img src={src(f.image)} alt="" className="h-11 w-11 rounded-lg object-contain" />}
       <div><b>{f.title}</b>{f.issuer && <small className="mt-1 block opacity-60">{f.issuer}</small>}</div>
     </div>
     {f.url ? <Ext href={f.url}>Verify</Ext> : <span className="text-xs opacity-70">{tag}</span>}
@@ -28,12 +31,13 @@ const FameRow = ({ f, tag }: { f: Fame; tag: string }) => (
 const Tile = ({ f }: { f: Fame }) => {
   const body = (
     <>
-      {f.image ? <img src={asset(f.image)} alt={f.title} className="h-[70%] w-[70%] object-contain" /> : <span className="text-2xl">🏅</span>}
-      <span className="line-clamp-2 px-2 text-[11px] leading-tight opacity-80">{f.title}</span>
+      {f.image ? <img src={src(f.image)} alt={f.title} loading="lazy" className="h-[62%] w-[62%] object-contain" /> : <span className="text-2xl">🏅</span>}
+      <span className="line-clamp-2 px-1 text-[10.5px] leading-tight opacity-80">{f.title}</span>
     </>
   )
   const cls = 'flex aspect-square flex-col items-center justify-center gap-2 rounded-[14px] border border-white/15 bg-gradient-to-br from-[#1d1f26] to-[#13141a] p-2 text-center transition-transform hover:-translate-y-1'
-  return f.url ? <a href={f.url} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a> : <div className={cls}>{body}</div>
+  const tip = f.date ? `${f.title} · earned ${f.date}` : f.title
+  return f.url ? <a href={f.url} title={tip} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a> : <div title={tip} className={cls}>{body}</div>
 }
 
 /** macOS-style window listing certificates / badges. Content comes from the Wall of Fame block in src/lib/data.ts. */
@@ -51,12 +55,12 @@ export function BadgeWindow({ kind, onClose }: { kind: BadgeKind | null; onClose
           <b className="flex-1 text-center text-[13px] font-semibold">{TITLES[k]}</b>
           <button onClick={onClose} aria-label="Close" className="border-0 bg-transparent text-base text-[#ddd]">✕</button>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(118px,1fr))] gap-[14px] overflow-auto p-5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(118px,1fr))] gap-[14px] overflow-auto p-5 max-md:grid-cols-3 max-md:gap-2 max-md:p-3">
           {k === 'cert' && CERTIFICATES.map((c) => <FameRow key={c.title} f={c} tag="Certificate" />)}
           {k === 'google' && (
             <>
               <Row>
-                <div><b>Google Arcade</b><small className="mt-1 block opacity-60">Top-tier reward · skill badges on Google Skills</small></div>
+                <div><b>{GOOGLE_BADGES.length} Google Skills badges</b><small className="mt-1 block opacity-60">Google Arcade top-tier reward · tap a badge to verify it</small></div>
                 {GOOGLE_PROFILE && <Ext href={GOOGLE_PROFILE}>View all badges</Ext>}
               </Row>
               {GOOGLE_BADGES.map((b) => <Tile key={b.title} f={b} />)}
@@ -72,6 +76,7 @@ export function BadgeWindow({ kind, onClose }: { kind: BadgeKind | null; onClose
                 {/* Live stats card, refreshed by leetcard.jacoblin.cool from the public LeetCode profile. */}
                 <img src={`https://leetcard.jacoblin.cool/${LEETCODE_USER}?theme=dark&font=Inter&ext=heatmap`} alt="LeetCode stats" loading="lazy" className="w-full" />
               </a>
+              {LEETCODE_BADGES.map((b) => <Tile key={b.title} f={b} />)}
             </>
           )}
         </div>
