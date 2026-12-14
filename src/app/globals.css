@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- theme tokens (set on <body data-theme="…"> by BodyTheme) ---------- */
+:root {
+  --bg: #e5ddca;
+  --fg: #161616;
+  --glass: rgba(255, 255, 255, 0.4);
+  --bd: rgba(255, 255, 255, 0.65);
+  --dust: 30, 30, 30;
+}
+body[data-theme='dark'],
+body[data-theme='contact'] {
+  --bg: #1b1b1d;
+  --fg: #efefef;
+  --glass: rgba(255, 255, 255, 0.09);
+  --bd: rgba(255, 255, 255, 0.2);
+  --dust: 255, 255, 255;
+}
+body[data-theme='contact'] {
+  --bg: #1530d0;
+}
+
+/* the HTML version used the browser default; Tailwind's preflight sets 1.5 */
+html {
+  line-height: normal;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.6s, color 0.6s;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* film grain over everything; stronger on the dark pages */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body[data-theme='dark']::after {
+  opacity: 0.2;
+}
+body[data-theme='dark'] main {
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 5px);
+}
+
+/* the project wheel uses the top-right corner for its ✕ button */
+body[data-wheel] [data-menu-btn] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@layer components {
+  .glass {
+    background-color: var(--glass);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 55%);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--bd);
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 2px 5px rgba(0, 0, 0, 0.12),
+      0 22px 44px -10px rgba(0, 0, 0, 0.3), 0 60px 90px -40px rgba(0, 0, 0, 0.35);
+  }
+  body[data-theme='dark'] .glass {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.5),
+      0 30px 60px -12px rgba(0, 0, 0, 0.7);
+  }
+  .dark-card {
+    @apply font-mono text-[#e9e9ea] rounded-[18px] border border-white/10 p-[18px] box-border;
+    background: linear-gradient(160deg, #2a2a2e, #111114);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 8px rgba(0, 0, 0, 0.5), 0 3px 6px rgba(0, 0, 0, 0.35),
+      0 30px 60px -12px rgba(0, 0, 0, 0.65);
+  }
+  /* perforated postage-stamp edge */
+  .stamp-mask {
+    -webkit-mask-image: radial-gradient(circle at 50% 0, #0000 4px, #000 4.6px), radial-gradient(circle at 50% 100%, #0000 4px, #000 4.6px),
+      radial-gradient(circle at 0 50%, #0000 4px, #000 4.6px), radial-gradient(circle at 100% 50%, #0000 4px, #000 4.6px);
+    mask-image: radial-gradient(circle at 50% 0, #0000 4px, #000 4.6px), radial-gradient(circle at 50% 100%, #0000 4px, #000 4.6px),
+      radial-gradient(circle at 0 50%, #0000 4px, #000 4.6px), radial-gradient(circle at 100% 50%, #0000 4px, #000 4.6px);
+    -webkit-mask-size: 10px 100%, 10px 100%, 100% 10px, 100% 10px;
+    mask-size: 10px 100%, 10px 100%, 100% 10px, 100% 10px;
+    -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  /* fade the edges of the marquee rows */
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  /* slanted edge used by text that hides behind a "/" */
+  .slash-clip {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .slash-clip-left {
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- project folder (peek cards react to hover, pop on open) ---------- */
+.pk i {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  width: 180px;
+  height: 210px;
+  margin-left: -90px;
+  border-radius: 12px;
+  background: #f3f3f1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.5s;
+}
+.pk i svg {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 12px;
+  width: calc(100% - 20px);
+  height: auto;
+  border-radius: 8px;
+}
+.pk i:nth-child(1) { transform: translateX(-52px) rotate(-8deg); }
+.pk i:nth-child(2) { background: #fff; }
+.pk i:nth-child(3) { transform: translateX(52px) rotate(8deg); }
+.folder:hover .pk i:nth-child(1) { transform: translate(-56px, -26px) rotate(-9deg); }
+.folder:hover .pk i:nth-child(2) { transform: translateY(-34px); }
+.folder:hover .pk i:nth-child(3) { transform: translate(56px, -26px) rotate(9deg); }
+.folder.pop .pk i { opacity: 0; }
+.folder.pop .pk i:nth-child(1) { transform: translate(-90px, -170px) rotate(-12deg) scale(1.12); }
+.folder.pop .pk i:nth-child(2) { transform: translateY(-190px) scale(1.15); }
+.folder.pop .pk i:nth-child(3) { transform: translate(90px, -170px) rotate(12deg) scale(1.12); }
+.folder.no-transition .pk i { transition: none; }
+
+/* ---------- misc ---------- */
+.v-hidden-pointer { pointer-events: none; }
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09); }
+.glaze-text {
+  color: transparent;
+  background: linear-gradient(115deg, #2f6bff, #ff5a2a, #e23bff, #18d6ff, #2f6bff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
