@@ -1,5 +1,8 @@
 import { GOOGLE_BADGE_ROWS, GOOGLE_PROFILE_ID } from './googleBadges'
 
+/** Placeholder in table rows; InfoPanel swaps it for the live count. */
+export const LEET_LIVE = '{leetcode-solved}'
+
 import type { ThumbKey } from '@/components/ui/Thumbs'
 
 export const NAV = [
@@ -122,7 +125,7 @@ export const ACHIEVEMENT_ROWS: Row[] = [
   ['Smart India Hackathon', 'Participant', ''],
   ['18th National Scout and Guide Jamboree', 'Attended', 'Rohat, Pali, Rajasthan'],
   ['PROBLEM SOLVING', '', ''],
-  ['LeetCode', '400+ problems solved', ''],
+  ['LeetCode', LEET_LIVE, ''],
   ['CERTIFICATIONS', '', ''],
   ['Model Context Protocol: Advanced Topics', 'Anthropic', ''],
   ['AWS Cloud Technical Essentials', 'Amazon Web Services', ''],
@@ -159,6 +162,8 @@ export const GOOGLE_BADGES: Fame[] = GOOGLE_BADGE_ROWS.map(([id, title, img, dat
 }))
 
 export const LEETCODE_USER = 'Aditya250406'
+/** Shown while the live solved count loads, or if it can't be fetched. */
+export const LEETCODE_FALLBACK = '230+'
 export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USER}/`
 
 export const LEETCODE_BADGES: Fame[] = [

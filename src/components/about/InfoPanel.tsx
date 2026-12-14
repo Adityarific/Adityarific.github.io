@@ -1,5 +1,6 @@
 'use client'
-import { ABOUT_PARAGRAPHS, ACHIEVEMENT_ROWS, RECORD_ROWS, type Row } from '@/lib/data'
+import { ABOUT_PARAGRAPHS, ACHIEVEMENT_ROWS, LEET_LIVE, RECORD_ROWS, type Row } from '@/lib/data'
+import { LeetSolved } from '@/components/ui/LeetSolved'
 import { cn } from '@/lib/cn'
 
 export type PanelKind = 'rec' | 'awd' | 'about'
@@ -25,7 +26,7 @@ function Rows({ rows }: { rows: Row[] }) {
           >
             <span>{r[0]}</span>
             {[r[1], r[2]].map((c, j) => c && (
-              <u key={j} className={cn('justify-self-end no-underline', !head && 'rounded-md bg-white/[.08] px-[9px] py-[3px] text-[11px] text-[#d4d4d8]')}>{c}</u>
+              <u key={j} className={cn('justify-self-end no-underline', !head && 'rounded-md bg-white/[.08] px-[9px] py-[3px] text-[11px] text-[#d4d4d8]')}>{c === LEET_LIVE ? <LeetSolved /> : c}</u>
             ))}
           </div>
         )

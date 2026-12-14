@@ -1,6 +1,7 @@
 'use client'
 import { CERTIFICATES, GOOGLE_BADGES, GOOGLE_PROFILE, LEETCODE_BADGES, LEETCODE_URL, LEETCODE_USER, type Fame } from '@/lib/data'
 import { asset } from '@/lib/asset'
+import { LeetSolved } from '@/components/ui/LeetSolved'
 import { cn } from '@/lib/cn'
 
 export type BadgeKind = 'cert' | 'google' | 'leet'
@@ -55,7 +56,7 @@ export function BadgeWindow({ kind, onClose }: { kind: BadgeKind | null; onClose
           <b className="flex-1 text-center text-[13px] font-semibold">{TITLES[k]}</b>
           <button onClick={onClose} aria-label="Close" className="border-0 bg-transparent text-base text-[#ddd]">✕</button>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(118px,1fr))] gap-[14px] overflow-auto p-5 max-md:grid-cols-3 max-md:gap-2 max-md:p-3">
+        <div className="grid auto-rows-max grid-cols-[repeat(auto-fill,minmax(118px,1fr))] content-start gap-[14px] overflow-auto p-5 max-md:grid-cols-3 max-md:gap-2 max-md:p-3">
           {k === 'cert' && CERTIFICATES.map((c) => <FameRow key={c.title} f={c} tag="Certificate" />)}
           {k === 'google' && (
             <>
@@ -69,7 +70,7 @@ export function BadgeWindow({ kind, onClose }: { kind: BadgeKind | null; onClose
           {k === 'leet' && (
             <>
               <Row>
-                <div><b>400+ problems solved</b><small className="mt-1 block opacity-60">Pattern-based Data Structures and Algorithms</small></div>
+                <div><b><LeetSolved /></b><small className="mt-1 block opacity-60">Pattern-based Data Structures and Algorithms</small></div>
                 <Ext href={LEETCODE_URL}>Profile</Ext>
               </Row>
               <a href={LEETCODE_URL} target="_blank" rel="noopener noreferrer" className="col-span-full block overflow-hidden rounded-xl border border-white/10">

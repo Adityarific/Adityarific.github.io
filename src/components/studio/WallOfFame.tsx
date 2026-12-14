@@ -2,11 +2,12 @@
 import type { RefObject } from 'react'
 import type { BadgeKind } from './BadgeWindow'
 import { GOOGLE_BADGES } from '@/lib/data'
+import { useLeetSolved } from '@/components/ui/LeetSolved'
 
-const CATS: { k: BadgeKind; n: string; t: string; s: string }[] = [
+const CATS = (leet: string): { k: BadgeKind; n: string; t: string; s: string }[] => [
   { k: 'cert', n: '01', t: 'Certificates', s: 'Anthropic · AWS · DeepLearning.AI' },
   { k: 'google', n: '02', t: 'Google Badges', s: `${GOOGLE_BADGES.length} skill badges · Arcade top-tier reward` },
-  { k: 'leet', n: '03', t: 'LeetCode', s: '400+ problems solved' },
+  { k: 'leet', n: '03', t: 'LeetCode', s: `${leet} problems solved` },
 ]
 
 /**
@@ -21,6 +22,7 @@ export function WallOfFame({
   cardsRef: RefObject<HTMLDivElement>
   onOpen: (k: BadgeKind) => void
 }) {
+  const leet = useLeetSolved()
   return (
     <div ref={wofRef} data-in="false" className="group/w pointer-events-none absolute inset-0 z-[5] overflow-hidden opacity-0">
       <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
@@ -32,7 +34,7 @@ export function WallOfFame({
         <p className="mt-4 text-[15px] opacity-80 max-md:mt-2 max-md:text-[13px]">Certificates, badges and problem-solving milestones.</p>
       </div>
       <div ref={cardsRef} className="absolute inset-x-0 bottom-[12vh] flex justify-center gap-[2.2vw] max-md:bottom-[13vh] max-md:flex-col max-md:items-center max-md:gap-3">
-        {CATS.map((c, i) => (
+        {CATS(leet).map((c, i) => (
           <button
             key={c.k}
             onClick={() => onOpen(c.k)}
