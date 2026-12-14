@@ -22,7 +22,7 @@ export function Sidebar() {
     <aside
       aria-label="Site menu"
       className={cn(
-        'group/nav fixed right-0 top-0 z-[60] flex h-full w-[min(100vw,560px)] items-center bg-[#0A0A0A] px-12 shadow-[-30px_0_80px_rgba(0,0,0,.4)] transition-transform duration-[850ms] ease-wipe',
+        'group/nav fixed right-0 top-0 z-[60] flex h-full w-[min(100vw,560px)] items-center bg-[#0A0A0A] px-12 shadow-[-30px_0_80px_rgba(0,0,0,.4)] max-md:px-8 transition-transform duration-[850ms] ease-wipe',
         menuOpen ? 'translate-x-0' : 'translate-x-[101%]',
       )}
     >
@@ -52,7 +52,7 @@ export function Sidebar() {
               key={n.href}
               href={n.href}
               onClick={() => setMenuOpen(false)}
-              className="group block h-[.92em] overflow-hidden font-display text-[clamp(56px,13vh,128px)] uppercase leading-[.92] tracking-[.01em] transition-opacity duration-500 [nav:hover_&]:opacity-35 hover:!opacity-100"
+              className="group block h-[.92em] overflow-hidden font-display text-[clamp(44px,min(13vh,20vw),128px)] uppercase leading-[.92] tracking-[.01em] transition-opacity duration-500 [nav:hover_&]:opacity-35 hover:!opacity-100"
             >
               <span className="block transition-transform duration-[600ms] ease-roll group-hover:-translate-y-1/2">
                 {line(cur ? 'text-[#5b5b5b]' : 'text-white')}

@@ -7,7 +7,7 @@ export function TrackList({ open, cur, onPlay }: { open: boolean; cur: number; o
   return (
     <div
       className={cn(
-        'fixed left-[calc(36vw+300px)] top-1/2 z-[58] w-[300px] -translate-y-1/2 text-[#eee] transition-transform duration-500 ease-pop max-[900px]:bottom-[11vh] max-[900px]:left-1/2 max-[900px]:top-auto max-[900px]:-translate-x-1/2 max-[900px]:translate-y-0',
+        'fixed left-[calc(36vw+300px)] top-1/2 z-[58] w-[300px] -translate-y-1/2 text-[#eee] transition-transform duration-500 ease-pop max-[900px]:bottom-[11vh] max-[900px]:left-1/2 max-[900px]:top-auto max-[900px]:-translate-x-1/2 max-[900px]:translate-y-0 max-md:bottom-[calc(5vh+54px)] max-md:w-[86vw]',
         open ? 'pointer-events-auto' : 'pointer-events-none',
       )}
     >

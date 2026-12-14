@@ -45,7 +45,7 @@ export function BadgeWindow({ kind, onClose }: { kind: BadgeKind | null; onClose
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={cn('fixed inset-0 z-[75] grid place-items-center bg-black/55 backdrop-blur-[6px] transition-opacity duration-300', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
     >
-      <div className={cn('flex h-[min(620px,80vh)] w-[min(900px,92vw)] flex-col overflow-hidden rounded-2xl border border-white/[.14] bg-[#101114] text-[#eee] shadow-[0_40px_90px_rgba(0,0,0,.7)] transition-transform duration-[450ms] ease-pop', open ? 'translate-y-0 scale-100' : 'translate-y-5 scale-[.92]')}>
+      <div className={cn('flex h-[min(620px,80vh)] w-[min(900px,92vw)] flex-col max-md:h-auto max-md:max-h-[84vh] overflow-hidden rounded-2xl border border-white/[.14] bg-[#101114] text-[#eee] shadow-[0_40px_90px_rgba(0,0,0,.7)] transition-transform duration-[450ms] ease-pop', open ? 'translate-y-0 scale-100' : 'translate-y-5 scale-[.92]')}>
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
           {['#ff5f57', '#febc2e', '#28c840'].map((c) => <i key={c} className="h-3 w-3 rounded-full" style={{ background: c }} />)}
           <b className="flex-1 text-center text-[13px] font-semibold">{TITLES[k]}</b>

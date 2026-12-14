@@ -15,6 +15,8 @@ type Props = {
   anyFocused: boolean
   /** horizontal position (0–1 of the viewport) the card slides to when focused; defaults to the centre */
   focusAt?: number
+  /** vertical position (0–1) the card slides to when focused; defaults to the centre */
+  focusY?: number
   maxScale: number
   onClick: () => void
   className?: string
@@ -25,11 +27,11 @@ type Props = {
  * A card that drifts/tilts with the cursor and breathes. When one card is "focused" it flies to the
  * centre, enlarges, and the others dim and blur behind it.
  */
-export function FloatCard({ x, y, depth, rot, focused, anyFocused, focusAt, maxScale, onClick, className, children }: Props) {
+export function FloatCard({ x, y, depth, rot, focused, anyFocused, focusAt, focusY, maxScale, onClick, className, children }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const st = useRef({ ox: 0, oy: 0, sc: 1, op: 1, hv: 0, rt: rot })
-  const p = useRef({ x, y, depth, rot, focused, anyFocused, focusAt, maxScale })
-  p.current = { x, y, depth, rot, focused, anyFocused, focusAt, maxScale }
+  const p = useRef({ x, y, depth, rot, focused, anyFocused, focusAt, focusY, maxScale })
+  p.current = { x, y, depth, rot, focused, anyFocused, focusAt, focusY, maxScale }
 
   useRaf((s) => {
     const e = ref.current
@@ -47,8 +49,8 @@ export function FloatCard({ x, y, depth, rot, focused, anyFocused, focusAt, maxS
       ts = 1 + 0.02 * S.hv
     } else if (P.focused) {
       tx = w * (P.focusAt ?? 0.5) - cx
-      ty = h / 2 - cy
-      ts = Math.min(P.maxScale, (w * 0.8) / e.offsetWidth, (h * 0.74) / e.offsetHeight)
+      ty = h * (P.focusY ?? 0.5) - cy
+      ts = Math.min(P.maxScale, (w * 0.8) / e.offsetWidth, (h * (P.focusY ? 0.4 : 0.74)) / e.offsetHeight)
       tr = 0
     } else {
       tx = (cx < w / 2 ? -1 : 1) * 40 - ((pointer.x - w / 2) / w) * 10

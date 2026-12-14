@@ -125,7 +125,7 @@ export function Projects() {
     if (S.ip <= 0) return
 
     S.pos += (S.tgt - S.pos) * 0.09
-    const R0 = Math.max(520, Math.min(w * 0.8, 860))
+    const R0 = w < 768 ? Math.max(380, w * 1.1) : Math.max(520, Math.min(w * 0.8, 860))
     const cy = h * 0.44
     const RF = Math.min(w * 0.7, 720)
     const ci = ((Math.round(S.pos) % N) + N) % N
@@ -219,7 +219,7 @@ export function Projects() {
       <div
         onClick={open}
         className={cn(
-          'folder absolute left-1/2 top-1/2 z-[2] -ml-[170px] -mt-[131px] h-[262px] w-[340px] cursor-pointer transition-[transform,opacity] duration-[900ms] ease-wipe',
+          'folder absolute left-1/2 top-1/2 z-[2] -ml-[170px] -mt-[131px] h-[262px] w-[340px] cursor-pointer max-[400px]:scale-[.85] transition-[transform,opacity] duration-[900ms] ease-wipe',
           folder.pop && 'pop',
           folder.noTransition && 'no-transition',
           folder.down && 'pointer-events-none translate-y-[95vh] opacity-0',
@@ -234,7 +234,7 @@ export function Projects() {
           </div>
           <div className="glass absolute inset-x-0 bottom-0 flex h-[64%] flex-col items-center justify-center gap-1 rounded-[8px_24px_24px_24px]" style={{ backgroundImage: 'linear-gradient(160deg,rgba(70,70,78,.62),rgba(24,24,28,.74))', backgroundColor: 'transparent' }}>
             <b className="text-2xl tracking-[-0.02em] text-white [text-shadow:0_2px_8px_rgba(0,0,0,.6)]">Projects</b>
-            <small className="text-xs text-white/85">Click to open</small>
+            <small className="text-xs text-white/85"><span className="max-md:hidden">Click</span><span className="md:hidden">Tap</span> to open</small>
           </div>
         </div>
       </div>

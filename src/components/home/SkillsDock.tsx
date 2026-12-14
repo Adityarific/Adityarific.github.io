@@ -17,7 +17,8 @@ export function SkillsDock() {
   useRaf(() => {
     const w = window.innerWidth
     const h = window.innerHeight
-    const near = pointer.y > h - 170
+    // no magnification on phones: there is no hover, and the dock is sized to fit instead
+    const near = w >= 768 && pointer.y > h - 170
     let total = 0
     DOCK_SKILLS.forEach((_, i) => {
       const x0 = w / 2 + (i - (DOCK_SKILLS.length - 1) / 2) * STEP
@@ -52,14 +53,14 @@ export function SkillsDock() {
 
   return (
     <>
-      <div className="glass fixed bottom-[2.4vh] left-1/2 z-[3] flex h-16 -translate-x-1/2 items-end gap-[10px] rounded-[20px] px-[58px] py-[10px] max-[620px]:scale-[.6]">
+      <div className="glass fixed bottom-[max(2.4vh,env(safe-area-inset-bottom))] left-1/2 z-[3] flex h-16 -translate-x-1/2 items-end gap-[10px] rounded-[20px] px-[58px] py-[10px] max-md:h-auto max-md:max-w-[94vw] max-md:items-center max-md:gap-[clamp(2px,1vw,8px)] max-md:rounded-[16px] max-md:px-[10px] max-md:py-2">
         {DOCK_SKILLS.map((s, i) => (
           <i
             key={s.name}
             ref={(el) => { items.current[i] = el }}
-            className="grid h-[44px] w-[44px] flex-none origin-bottom place-items-center"
+            className="grid h-[44px] w-[44px] flex-none origin-bottom place-items-center max-md:h-[clamp(24px,7.4vw,40px)] max-md:w-[clamp(24px,7.4vw,40px)]"
           >
-            <svg viewBox="0 0 24 24" aria-label={s.name} className="block h-[34px] w-[34px] drop-shadow-[0_4px_5px_rgba(0,0,0,.28)]">
+            <svg viewBox="0 0 24 24" aria-label={s.name} className="block h-[77%] w-[77%] drop-shadow-[0_4px_5px_rgba(0,0,0,.28)]">
               <path d={ICONS[s.icon]} fill={s.color} />
             </svg>
           </i>

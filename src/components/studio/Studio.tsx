@@ -85,8 +85,10 @@ export function Studio() {
   return (
     <section className="fixed inset-0 animate-fadeIn">
       <IdCard rootRef={scene} />
-      <div className="absolute inset-x-0 bottom-[4vh] text-center text-[13px] opacity-55">Drag the card to stretch the ribbon. Click to flip it.</div>
-      <div ref={cue} className="absolute bottom-[4vh] right-[4vw] z-[2] text-[13px] opacity-60">Scroll for Wall of Fame ↓</div>
+      <div className="absolute inset-x-0 bottom-[4vh] px-6 text-center text-[13px] opacity-55 max-md:bottom-[calc(4vh+30px)] max-md:text-xs">Drag the card to stretch the ribbon. Tap to flip it.</div>
+      <div ref={cue} className="absolute bottom-[4vh] right-[4vw] z-[2] text-[13px] opacity-60 max-md:inset-x-0 max-md:text-center">
+        <span className="max-md:hidden">Scroll</span><span className="md:hidden">Swipe up</span> for Wall of Fame ↓
+      </div>
       <WallOfFame wofRef={wof} headRef={head} cardsRef={cards} onOpen={setBadge} />
       <ScrollStrip rootRef={strip} fillRef={fill} />
       <BadgeWindow kind={badge} onClose={() => setBadge(null)} />

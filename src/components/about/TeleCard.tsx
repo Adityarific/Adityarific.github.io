@@ -13,9 +13,9 @@ export function TeleCard() {
     return () => clearInterval(id)
   }, [])
   return (
-    <div className="dark-card w-[min(330px,40vw)]">
+    <div className="dark-card w-[min(330px,40vw)] max-md:w-[44vw] max-md:p-3">
       <small className="block text-[11px] tracking-[.09em] opacity-55">TELEMETRY::LIVE</small>
-      <div className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-[5px] text-xs">
+      <div className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-[5px] text-xs max-md:grid-cols-1 max-md:gap-y-0 max-md:text-[10.5px] max-md:[&>b]:mt-[6px] max-md:[&>b]:text-[9px]">
         <b className="font-normal opacity-50">LOCAL::</b><span>{time}</span>
         <b className="font-normal opacity-50">POS::</b><span>N 26°27′ / E 80°21′</span>
         <b className="font-normal opacity-50">BASE::</b><span>Kanpur, India</span>

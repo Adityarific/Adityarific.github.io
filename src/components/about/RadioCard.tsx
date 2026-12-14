@@ -7,8 +7,8 @@ const fmt = (x: number) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).p
 export function RadioCard({ cur, elapsed }: { cur: number; elapsed: number }) {
   const on = cur >= 0
   return (
-    <div className="dark-card flex w-[min(390px,46vw)] items-center gap-4">
-      <div className="relative h-[130px] w-[140px] flex-none">
+    <div className="dark-card flex w-[min(390px,46vw)] items-center gap-4 max-md:w-[44vw] max-md:flex-col max-md:items-stretch max-md:gap-2 max-md:p-3">
+      <div className="relative h-[130px] w-[140px] flex-none max-md:mx-auto max-md:h-[100px] max-md:w-[108px] max-md:[&>div]:mt-1 max-md:[&>div]:h-[88px] max-md:[&>div]:w-[88px] max-md:[&>i]:h-[70px]">
         <div
           className={cn('mt-[9px] h-[112px] w-[112px] animate-spin360 rounded-full shadow-[0_0_0_5px_#2b2b30,0_12px_26px_rgba(0,0,0,.6)]', !on && '[animation-play-state:paused]')}
           style={{
@@ -16,7 +16,7 @@ export function RadioCard({ cur, elapsed }: { cur: number; elapsed: number }) {
           }}
         >
           <span className="absolute inset-0 rounded-full" style={{ background: 'conic-gradient(transparent,rgba(255,255,255,.14) 10%,transparent 25%,transparent 50%,rgba(255,255,255,.14) 60%,transparent 75%)' }} />
-          <span className="absolute inset-[36px] rounded-full" style={{ background: 'radial-gradient(#111 0 3px,#d12f1c 4px)' }} />
+          <span className="absolute inset-[32%] rounded-full" style={{ background: 'radial-gradient(#111 0 3px,#d12f1c 4px)' }} />
         </div>
         <i
           className={cn(
@@ -29,7 +29,7 @@ export function RadioCard({ cur, elapsed }: { cur: number; elapsed: number }) {
       </div>
       <div className="min-w-0 flex-1">
         <small className="block text-[11px] tracking-[.09em] opacity-55">{on ? 'RADIO::ON AIR' : 'RADIO::OFF-AIR'}</small>
-        <b className="text-[15px] leading-tight">{on ? audio.tracks[cur].name : 'Tap to tune in'}</b>
+        <b className="text-[15px] leading-tight max-md:text-[13px]">{on ? audio.tracks[cur].name : 'Tap to tune in'}</b>
         <small className="block text-[11px] tracking-[.09em] opacity-55">{on ? audio.tracks[cur].sub : 'Pick a track'}</small>
         <div className="my-[9px] mb-[5px] h-[3px] rounded-sm bg-white/20">
           <i className="block h-full rounded-sm bg-[#e9e9ea]" style={{ width: `${on ? (elapsed / 180) * 100 : 0}%` }} />

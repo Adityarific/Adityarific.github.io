@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { audio } from '@/lib/audio'
 import { FloatCard } from '@/components/ui/FloatCard'
 import { useApp } from '@/components/chrome/AppProvider'
+import { useIsMobile, useMedia } from '@/hooks/useIsMobile'
 import { PostCard } from './PostCard'
 import { TeleCard } from './TeleCard'
 import { RadioCard } from './RadioCard'
@@ -20,6 +21,8 @@ export function About() {
   const [focus, setFocus] = useState<number | null>(null)
   const [panel, setPanel] = useState<PanelKind | null>(null)
   const radio = useRadio()
+  const mobile = useIsMobile()
+  const tablet = useMedia('(max-width: 1099px)')
 
   const focusRef = useRef<number | null>(null)
   focusRef.current = focus
@@ -56,16 +59,22 @@ export function About() {
   )
 
   const any = focus !== null
+  // phone: postcard on top, telemetry + radio side by side underneath
+  const L = mobile
+    ? { post: [50, 31], tele: [26, 76], deck: [74, 76], deckFocus: 0.5, deckY: 0.3 }
+    : tablet
+      ? { post: [50, 34], tele: [25, 74], deck: [73, 74], deckFocus: 0.5, deckY: 0.3 }
+      : { post: [50, 36], tele: [21, 73], deck: [79, 71], deckFocus: 0.36, deckY: undefined }
   const common = { anyFocused: any, onClick: () => undefined }
   return (
     <section onClick={(e) => e.target === e.currentTarget && close()} className="fixed inset-0 animate-fadeIn">
-      <FloatCard x={50} y={36} depth={1} rot={-1.4} focused={focus === POST} maxScale={1.22} {...common} onClick={() => select(POST)}>
+      <FloatCard x={L.post[0]} y={L.post[1]} depth={1} rot={-1.4} focused={focus === POST} maxScale={1.22} {...common} onClick={() => select(POST)}>
         <PostCard onPanel={(k) => { setPanel(k); select(POST) }} />
       </FloatCard>
-      <FloatCard x={21} y={73} depth={1.5} rot={1} focused={focus === TELE} maxScale={1.7} {...common} onClick={() => select(TELE)}>
+      <FloatCard x={L.tele[0]} y={L.tele[1]} depth={1.5} rot={1} focused={focus === TELE} maxScale={1.7} {...common} onClick={() => select(TELE)}>
         <TeleCard />
       </FloatCard>
-      <FloatCard x={79} y={71} depth={1.9} rot={-0.8} focused={focus === DECK} focusAt={0.36} maxScale={1.45} {...common} onClick={() => select(DECK)}>
+      <FloatCard x={L.deck[0]} y={L.deck[1]} depth={1.9} rot={-0.8} focused={focus === DECK} focusAt={L.deckFocus} focusY={L.deckY} maxScale={1.45} {...common} onClick={() => select(DECK)}>
         <RadioCard cur={radio.cur} elapsed={radio.elapsed} />
       </FloatCard>
 

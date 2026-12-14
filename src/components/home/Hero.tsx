@@ -15,13 +15,13 @@ export function Hero() {
           <span>ADITYA GUPTA</span>
         </div>
       </div>
-      <div className="absolute right-[30%] top-[42%] h-[34px] w-[34px] animate-float rounded-full bg-brand-amber" />
-      <div className="absolute bottom-[9vh] left-[52%] z-[3] h-[14px] w-[14px] bg-brand-red" />
+      <div className="absolute right-[30%] top-[42%] h-[34px] w-[34px] animate-float rounded-full bg-brand-amber max-md:right-[12%] max-md:top-[50%] max-md:h-6 max-md:w-6" />
+      <div className="absolute bottom-[9vh] left-[52%] z-[3] h-[14px] w-[14px] bg-brand-red max-md:hidden" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={asset('/images/man.webp')}
         alt="A man reading behind a red book"
-        className="absolute bottom-[6vh] left-1/2 z-[2] h-[70vh] max-w-[92vw] -translate-x-1/2 object-contain max-[860px]:h-[46vh]"
+        className="absolute bottom-[6vh] left-1/2 z-[2] h-[70vh] max-w-[92vw] -translate-x-1/2 object-contain max-[860px]:h-[46vh] max-md:bottom-[calc(2.4vh+58px)] max-md:h-[min(44vh,105vw)]"
       />
       <IntroCard />
       <NavCard />
